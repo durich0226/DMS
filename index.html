@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>疲劳状态识别系统</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Webcam Fatigue Monitor</p>
+          <h1>基于人脸特征的疲劳状态识别</h1>
+          <p class="hero-copy">
+            打开电脑摄像头后，系统会实时检测面部关键点，分析眼睛闭合程度、眨眼趋势与打哈欠情况，输出当前疲劳风险。
+          </p>
+        </div>
+        <button id="startButton" class="primary-btn">启动摄像头分析</button>
+      </section>
+
+      <section class="dashboard">
+        <div class="video-panel card">
+          <div class="video-wrapper">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+            <div id="videoPlaceholder" class="video-placeholder">
+              等待摄像头启动…
+            </div>
+          </div>
+          <p class="panel-tip">
+            提示：请让脸部正对摄像头，并保持充足光线，以获得更稳定的关键点识别效果。
+          </p>
+        </div>
+
+        <aside class="stats card">
+          <div class="status-block">
+            <span class="label">当前状态</span>
+            <strong id="statusText" class="status-text">未启动</strong>
+          </div>
+          <div class="meter-group">
+            <div>
+              <span class="label">疲劳评分</span>
+              <strong id="fatigueScore">0</strong>
+            </div>
+            <div class="meter-track">
+              <div id="fatigueBar" class="meter-bar"></div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="label">左眼 EAR</span>
+              <strong id="leftEarValue">--</strong>
+            </div>
+            <div class="metric-card">
+              <span class="label">右眼 EAR</span>
+              <strong id="rightEarValue">--</strong>
+            </div>
+            <div class="metric-card">
+              <span class="label">嘴部开合</span>
+              <strong id="mouthValue">--</strong>
+            </div>
+            <div class="metric-card">
+              <span class="label">连续闭眼帧数</span>
+              <strong id="closedFramesValue">0</strong>
+            </div>
+          </div>
+
+          <div class="insights">
+            <span class="label">分析结论</span>
+            <ul id="insightList">
+              <li>点击“启动摄像头分析”后开始检测。</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
